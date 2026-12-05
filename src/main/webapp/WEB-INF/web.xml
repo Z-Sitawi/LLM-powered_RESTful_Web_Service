@@ -10,6 +10,8 @@
         <web-resource-collection>
             <web-resource-name>Protected REST Services</web-resource-name>
             <url-pattern>/api/*</url-pattern>
+            <!-- Protect every method except the browser's CORS preflight -->
+            <http-method-omission>OPTIONS</http-method-omission>
         </web-resource-collection>
 
         <auth-constraint>
