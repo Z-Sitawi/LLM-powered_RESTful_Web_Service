@@ -1,12 +1,117 @@
-<!DOCTYPE html>
-<html lang="en"
-      xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:f="jakarta.faces.core"
-      xmlns:h="jakarta.faces.html">
-<f:view>
-    <h:head></h:head>
-    <h:body>
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Darija Translator</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="popup.js" defer></script>
+</head>
+<body>
 
-    </h:body>
-</f:view>
+<main class="app">
+
+    <!-- Login interface -->
+    <section id="login-section" class="panel">
+        <header class="band band-tall">
+            <div class="badge" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+                    <path d="M12 5 16.110 17.660 5.340 9.840 18.660 9.840 7.890 17.660Z"/>
+                </svg>
+            </div>
+            <div class="band-text">
+                <h1>Moroccan Darija Translator</h1>
+                <p class="band-ar" lang="ar" dir="rtl">مترجم الدارجة المغربية</p>
+            </div>
+        </header>
+
+        <div class="content">
+            <p class="subtitle">Sign in to start translating.</p>
+
+            <form id="login-form" class="stack">
+                <label class="field">
+                    <span class="field-label">Username</span>
+                    <input type="text" id="username" placeholder="Your username" autocomplete="username" required>
+                </label>
+
+                <label class="field">
+                    <span class="field-label">Password</span>
+                    <input type="password" id="password" placeholder="Your password" autocomplete="current-password" required>
+                </label>
+
+                <button type="submit" class="btn btn-primary">Sign in</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Translation interface -->
+    <section id="translator-section" class="panel" hidden>
+        <header class="band">
+            <div class="badge badge-sm" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                    <path d="M12 5 16.110 17.660 5.340 9.840 18.660 9.840 7.890 17.660Z"/>
+                </svg>
+            </div>
+            <div class="band-text">
+                <h1>Darija Translator</h1>
+                <p class="band-ar" lang="ar" dir="rtl">مترجم الدارجة المغربية</p>
+            </div>
+            <button id="logout-btn" class="btn btn-light" type="button">Log out</button>
+        </header>
+
+        <div class="content">
+            <div class="card">
+                <div class="card-head">
+                    <h2>Original text</h2>
+                    <span id="selection-hint" class="chip" hidden>From page selection</span>
+                </div>
+                <textarea
+                        id="source-text"
+                        dir="auto"
+                        maxlength="1000"
+                        placeholder="Select text on any page, or type here"
+                        aria-label="Text to translate"
+                ></textarea>
+                <div class="card-foot">
+                    <span id="char-count" class="muted">0 / 1000</span>
+                </div>
+            </div>
+
+            <button id="translate-btn" class="btn btn-primary" type="button">Translate to Darija</button>
+
+            <div class="card card-result">
+                <div class="card-head">
+                    <h2>Darija translation</h2>
+
+                    <!-- Shown only after a successful translation -->
+                    <div id="result-actions" class="actions" hidden>
+                        <button id="copy-btn" class="btn btn-ghost btn-sm" type="button">Copy</button>
+                        <button id="speak-btn" class="btn-speak" type="button" aria-label="Listen to pronunciation" title="Listen to pronunciation">
+                            <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                <path d="M15.540 8.460a5 5 0 0 1 0 7.070"></path>
+                                <path d="M19.070 4.930a10 10 0 0 1 0 14.140"></path>
+                            </svg>
+                            <svg class="icon-stop" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                                <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <textarea
+                        id="translated-text"
+                        dir="auto"
+                        readonly
+                        placeholder="Your translation appears here"
+                        aria-label="Darija translation"
+                ></textarea>
+            </div>
+        </div>
+    </section>
+
+    <p id="message" role="status" aria-live="polite"></p>
+
+</main>
+
+</body>
 </html>
