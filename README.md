@@ -9,6 +9,9 @@ A Jakarta EE REST service that translates text from any language into **Moroccan
 #### 👨‍🏫 Instructor: Pr. El Habib Nfaoui
 #### 👩‍🎓 Developer: AAICHAOU ZAKARIA - Master WISD Student
 
+# Demo Video
+[![Watch the video](https://img.youtube.com/vi/-ZDTtWLg8nM/maxresdefault.jpg)](https://www.youtube.com/watch?v=-ZDTtWLg8nM)
+
 
 ## Table of contents
 
