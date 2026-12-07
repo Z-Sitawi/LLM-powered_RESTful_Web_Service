@@ -13,6 +13,7 @@ A Jakarta EE REST service that translates text from any language into **Moroccan
 ## Table of contents
 
 - [Features](#features)
+- [UML](#uml)
 - [Architecture](#architecture)
 - [Tech stack](#tech-stack)
 - [Project structure](#project-structure)
@@ -33,6 +34,13 @@ A Jakarta EE REST service that translates text from any language into **Moroccan
   - Python desktop app (Tkinter).
   - PHP web app.
   - React Native (Expo) mobile app: paste text, translate, copy, listen.
+
+## UML
+
+![alt text](image-1.png)
+![alt text](image-2.png)
+![alt text](image-3.png)
+![alt text](image-4.png)
 
 ## Architecture
 
